@@ -6,7 +6,7 @@ variable "pool" {
 
 variable "libvirt_disk_path" {
   type        = string
-  default     = "var/lib/libvirt/pool/kubernetes"
+  default     = "/var/lib/libvirt/pool/kubernetes"
   description = "Path to libvirt the pool"
 }
 
