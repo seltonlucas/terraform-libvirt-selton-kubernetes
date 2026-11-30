@@ -33,3 +33,20 @@ variable "vcpus" {
   default     = 2
   description = "vcpu"
 }
+
+variable "cluster_user" {
+  type        = string
+  default     = "packer"
+  description = "Login user created by cloud-init when ssh_authorized_keys is not empty"
+
+  validation {
+    condition     = can(regex("^[a-z_][a-z0-9_-]{0,31}$", var.cluster_user))
+    error_message = "cluster_user must be a valid Linux user name."
+  }
+}
+
+variable "ssh_authorized_keys" {
+  type        = list(string)
+  default     = []
+  description = "Public keys for cluster_user; empty keeps the previous behaviour (no cloud-init user data)"
+}

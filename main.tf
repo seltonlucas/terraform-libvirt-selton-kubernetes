@@ -13,28 +13,25 @@ resource "libvirt_volume" "ubuntu-kubernetes" {
   format = "qcow2"
 }
 
-# data "template_file" "user_data" {
-#   count    = length(var.nodes)
-#   template = <<EOF
-# #cloud-config
-# ssh_pwauth: True
-# users:
-#   - name: ${nodes[count.index]}
-#     lock_passwd: false
-#     plain_text_passwd: ${var.nodes[count.index]} 
-#     sudo: ALL=(ALL) NOPASSWD:ALL
-# EOF
-
-#   vars = {
-#     hostname = var.nodes[count.index]
-#   }
-# }
+locals {
+  # A login user is only created when at least one public key is given; without one the disk carries no user data.
+  user_data = length(var.ssh_authorized_keys) == 0 ? null : "#cloud-config\n${yamlencode({
+    ssh_pwauth = false
+    users = [{
+      name                = var.cluster_user
+      sudo                = "ALL=(ALL) NOPASSWD:ALL"
+      shell               = "/bin/bash"
+      lock_passwd         = true
+      ssh_authorized_keys = var.ssh_authorized_keys
+    }]
+  })}"
+}
 
 resource "libvirt_cloudinit_disk" "commoninit" {
-  count = length(var.nodes)
-  name  = "${var.nodes[count.index]}-commoninit.iso"
-  pool  = module.groundwork["pool"]
-  # user_data = template_file.user_data[count.index].rendered
+  count     = length(var.nodes)
+  name      = "${var.nodes[count.index]}-commoninit.iso"
+  pool      = module.groundwork["pool"]
+  user_data = local.user_data
 }
 
 resource "libvirt_domain" "kubernetes" {
