@@ -1,5 +1,5 @@
 module "groundwork" {
-  source            = "git::https://github.com/seltonlucas/terraform-libvirt-selton-groundwork.git?ref=0.0.3"
+  source            = "git::https://github.com/seltonlucas/terraform-libvirt-selton-groundwork.git?ref=0.0.4"
   pool              = var.pool
   libvirt_disk_path = var.libvirt_disk_path
   nodes             = var.nodes
@@ -39,6 +39,9 @@ resource "libvirt_domain" "kubernetes" {
   name   = var.nodes[count.index]
   memory = var.memory
   vcpu   = var.vcpus
+
+  # Start the VM again when its host reboots.
+  autostart = true
 
   cloudinit = libvirt_cloudinit_disk.commoninit[count.index].id
 
