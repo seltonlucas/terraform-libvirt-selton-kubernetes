@@ -14,6 +14,7 @@ Net differences from upstream `main`, by commit:
 | `24beee5` | cloud-init: create a login user from ssh_authorized_keys | Adds `cluster_user` and `ssh_authorized_keys`. Without keys, no user data is written. |
 | `d26710d` | main: load groundwork 0.0.3 over https | Loads groundwork over https. Makes the default `libvirt_disk_path` absolute. |
 | `5df0886` | Merge main into the 0.0.3 line, keeping the 0.0.3 tree | Keeps libvirt provider 0.8.3. Upstream `main` has 0.7.6. |
+| `4b2ddf9` | main: start each VM with its host, groundwork 0.0.4 | libvirt starts the VM and its network when it starts itself. |
 
 ## What it creates
 
@@ -82,7 +83,7 @@ Regenerate the tables below with `terraform-docs markdown table --output-file RE
 
 | Name | Source | Version |
 | ---- | ------ | ------- |
-| <a name="module_groundwork"></a> [groundwork](#module\_groundwork) | git::https://github.com/seltonlucas/terraform-libvirt-selton-groundwork.git | 0.0.3 |
+| <a name="module_groundwork"></a> [groundwork](#module\_groundwork) | git::https://github.com/seltonlucas/terraform-libvirt-selton-groundwork.git | 0.0.4 |
 
 ## Resources
 
